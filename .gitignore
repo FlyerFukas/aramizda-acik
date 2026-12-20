@@ -1,0 +1,76 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# --- proje ozel ---
+# .env* yukarida tumunu yoksayiyor; ornek dosya depoda kalmali:
+!.env.example
+
+# test / arac ciktilari
+/playwright-report
+/test-results
+/.vitest
+/coverage
+
+# oturumlu e2e cerezleri — GERCEK oturum jetonu tasiyorlar, depoya girmez.
+# `pnpm test-hesap` + e2e kurulumu her makinede yeniden uretiyor.
+/tests/e2e/.oturum/
+
+# yerel notlar ve yedekler (koda karismasin)
+/yedek/
+/notlar-yerel/
+
+# klonlanan referans repolar (kod kopyalanmaz, sadece incelenir)
+/referans/
+
+.vercel
+.env*
+
+# R oturum artigi (bu projede R kullanilmiyor, arac birakiyor)
+.Rhistory
+
+# Dunyadan: Reddit ham verisi ve taslaklar (depoya girmez)
+/dunyadan/
+
+# Erişilebilirlik denetimi (oturum dosyası çerez içerir, asla commit'lenmez)
+erisim-rapor/
+erisim/denetim/node_modules/
+erisim/oturum*.json

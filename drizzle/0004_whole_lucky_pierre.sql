@@ -1,0 +1,1 @@
+ALTER TYPE "public"."bildirim_turu" ADD VALUE 'icerik_gizlendi';

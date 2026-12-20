@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["fra1"],
+  "crons": [
+    { "path": "/api/gunun-sorusu?dilim=sabah", "schedule": "0 5 * * *" },
+    { "path": "/api/gunun-sorusu?dilim=ogle", "schedule": "0 13 * * *" },
+    { "path": "/api/gunun-sorusu?dilim=gece", "schedule": "0 21 * * *" },
+    { "path": "/api/indexnow", "schedule": "30 3 * * *" }
+  ]
+}

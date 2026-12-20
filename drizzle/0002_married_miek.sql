@@ -1,0 +1,2 @@
+DROP INDEX "gonderi_yanitsiz";--> statement-breakpoint
+CREATE INDEX "gonderi_yanit_kuyrugu" ON "gonderi" USING btree ("olusturma_tarihi") WHERE "gonderi"."ust_gonderi_kimlik" is null and "gonderi"."silinme_tarihi" is null and "gonderi"."ilk_yanit_zamani" is null;

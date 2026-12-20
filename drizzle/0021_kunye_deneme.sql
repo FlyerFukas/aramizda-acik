@@ -1,0 +1,1 @@
+ALTER TABLE "gonderi" ADD COLUMN "kunye_deneme" text;

@@ -1,0 +1,1 @@
+ALTER TABLE "engelleme" ADD COLUMN "kaynak_anonim_mi" boolean DEFAULT false NOT NULL;

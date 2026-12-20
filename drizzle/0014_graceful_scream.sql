@@ -1,0 +1,1 @@
+ALTER TABLE "kullanici_profil" ADD COLUMN "baykus_rozeti" boolean DEFAULT false NOT NULL;

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!--
+    ARAMIZDA MARKA ISARETI — "tek kabuk" (KARARLAR.md 78).
+
+    Tacli nar kabugu ve icinde yedi tane. Geometri
+    `src/bilesenler/Marka.tsx` ile ayni; birini degistiren oburunu de
+    degistirmeli.
+
+    16 pikselde taneler dokuya donusur, tacli kabuk okunur (78).
+  -->
+  <style>
+    /*
+      Sekme cubugu koyu temada da okunsun; favicon'da `currentColor` yok.
+      Degerler KARARLAR.md 66/69.2 paletinden: kagit kipi nar ici (#AE2A30, 72.6),
+      gece kipi nar (#E26A5E).
+    */
+    path { fill: #AE2A30; }
+    @media (prefers-color-scheme: dark) {
+      path { fill: #E26A5E; }
+    }
+  </style>
+  <path d="M4.4 18.8A11.6 11.6 0 1 1 27.6 18.8A11.6 11.6 0 1 1 4.4 18.8ZM7 18.8A9 9 0 1 0 25 18.8A9 9 0 1 0 7 18.8ZM13.42 9.6L13.16 6.4L10.84 2.7L14.28 4.7L16 2.2L17.72 4.7L21.16 2.7L18.84 6.4L18.58 9.6ZM10.95 13.5A2.05 2.05 0 1 1 15.05 13.5A2.05 2.05 0 1 1 10.95 13.5ZM16.95 13.5A2.05 2.05 0 1 1 21.05 13.5A2.05 2.05 0 1 1 16.95 13.5ZM7.95 18.8A2.05 2.05 0 1 1 12.05 18.8A2.05 2.05 0 1 1 7.95 18.8ZM13.95 18.8A2.05 2.05 0 1 1 18.05 18.8A2.05 2.05 0 1 1 13.95 18.8ZM19.95 18.8A2.05 2.05 0 1 1 24.05 18.8A2.05 2.05 0 1 1 19.95 18.8ZM10.95 24.1A2.05 2.05 0 1 1 15.05 24.1A2.05 2.05 0 1 1 10.95 24.1ZM16.95 24.1A2.05 2.05 0 1 1 21.05 24.1A2.05 2.05 0 1 1 16.95 24.1Z" />
+</svg>

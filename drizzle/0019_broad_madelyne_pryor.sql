@@ -1,0 +1,1 @@
+ALTER TABLE "kullanici_profil" ADD COLUMN "universite_isareti" text;

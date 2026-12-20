@@ -1,0 +1,1 @@
+ALTER TABLE "gonderi" ADD COLUMN "basa_konma_tarihi" timestamp with time zone;

@@ -1,0 +1,2377 @@
+{
+  "id": "4627828e-fdd1-47d6-a10b-8344a6c64f7f",
+  "prevId": "cf9ae201-724c-4634-978f-bb9531b52eb1",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.account": {
+      "name": "account",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "account_id": {
+          "name": "account_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "provider_id": {
+          "name": "provider_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "access_token": {
+          "name": "access_token",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "refresh_token": {
+          "name": "refresh_token",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "id_token": {
+          "name": "id_token",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "access_token_expires_at": {
+          "name": "access_token_expires_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "refresh_token_expires_at": {
+          "name": "refresh_token_expires_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "scope": {
+          "name": "scope",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "password": {
+          "name": "password",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "account_userId_idx": {
+          "name": "account_userId_idx",
+          "columns": [
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "account_user_id_user_id_fk": {
+          "name": "account_user_id_user_id_fk",
+          "tableFrom": "account",
+          "tableTo": "user",
+          "columnsFrom": [
+            "user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.session": {
+      "name": "session",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "token": {
+          "name": "token",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ip_address": {
+          "name": "ip_address",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "user_agent": {
+          "name": "user_agent",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "impersonated_by": {
+          "name": "impersonated_by",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "session_userId_idx": {
+          "name": "session_userId_idx",
+          "columns": [
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "session_user_id_user_id_fk": {
+          "name": "session_user_id_user_id_fk",
+          "tableFrom": "session",
+          "tableTo": "user",
+          "columnsFrom": [
+            "user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "session_token_unique": {
+          "name": "session_token_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "token"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.user": {
+      "name": "user",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email_verified": {
+          "name": "email_verified",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "image": {
+          "name": "image",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "username": {
+          "name": "username",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "display_username": {
+          "name": "display_username",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "role": {
+          "name": "role",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "banned": {
+          "name": "banned",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "ban_reason": {
+          "name": "ban_reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ban_expires": {
+          "name": "ban_expires",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "user_email_unique": {
+          "name": "user_email_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "email"
+          ]
+        },
+        "user_username_unique": {
+          "name": "user_username_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "username"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.verification": {
+      "name": "verification",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "identifier": {
+          "name": "identifier",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "value": {
+          "name": "value",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "verification_identifier_idx": {
+          "name": "verification_identifier_idx",
+          "columns": [
+            {
+              "expression": "identifier",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.kullanici_profil": {
+      "name": "kullanici_profil",
+      "schema": "",
+      "columns": {
+        "kullanici_kimlik": {
+          "name": "kullanici_kimlik",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "kademe": {
+          "name": "kademe",
+          "type": "kademe",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'fidan'"
+        },
+        "kademe_tarihi": {
+          "name": "kademe_tarihi",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "destek_sayaci": {
+          "name": "destek_sayaci",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "son_aktif": {
+          "name": "son_aktif",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "saat_dilimi": {
+          "name": "saat_dilimi",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "universite": {
+          "name": "universite",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "baykus_rozeti": {
+          "name": "baykus_rozeti",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "anonim_varsayilan": {
+          "name": "anonim_varsayilan",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "proaktif_bildirim": {
+          "name": "proaktif_bildirim",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "olusturma_tarihi": {
+          "name": "olusturma_tarihi",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "guncelleme_tarihi": {
+          "name": "guncelleme_tarihi",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "kullanici_profil_son_aktif": {
+          "name": "kullanici_profil_son_aktif",
+          "columns": [
+            {
+              "expression": "son_aktif",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "kullanici_profil_kademe": {
+          "name": "kullanici_profil_kademe",
+          "columns": [
+            {
+              "expression": "kademe",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "kullanici_profil_kullanici_kimlik_user_id_fk": {
+          "name": "kullanici_profil_kullanici_kimlik_user_id_fk",
+          "tableFrom": "kullanici_profil",
+          "tableTo": "user",
+          "columnsFrom": [
+            "kullanici_kimlik"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.baslik": {
+      "name": "baslik",
+      "schema": "",
+      "columns": {
+        "kimlik": {
+          "name": "kimlik",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "metin": {
+          "name": "metin",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "acan_kullanici_kimlik": {
+          "name": "acan_kullanici_kimlik",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "konu": {
+          "name": "konu",
+          "type": "konu_turu",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "gonderi_sayisi": {
+          "name": "gonderi_sayisi",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "resmi_mi": {
+          "name": "resmi_mi",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "son_hareket_tarihi": {
+          "name": "son_hareket_tarihi",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "olusturma_tarihi": {
+          "name": "olusturma_tarihi",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "guncelleme_tarihi": {
+          "name": "guncelleme_tarihi",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "silinme_tarihi": {
+          "name": "silinme_tarihi",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "baslik_slug_essiz": {
+          "name": "baslik_slug_essiz",
+          "columns": [
+            {
+              "expression": "slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "baslik_son_hareket": {
+          "name": "baslik_son_hareket",
+          "columns": [
+            {
+              "expression": "son_hareket_tarihi",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "baslik_konu_hareket": {
+          "name": "baslik_konu_hareket",
+          "columns": [
+            {
+              "expression": "konu",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "son_hareket_tarihi",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "baslik_slug_trgm": {
+          "name": "baslik_slug_trgm",
+          "columns": [
+            {
+              "expression": "\"slug\" gin_trgm_ops",
+              "asc": true,
+              "isExpression": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "gin",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "baslik_acan_kullanici_kimlik_user_id_fk": {
+          "name": "baslik_acan_kullanici_kimlik_user_id_fk",
+          "tableFrom": "baslik",
+          "tableTo": "user",
+          "columnsFrom": [
+            "acan_kullanici_kimlik"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.baslik_takip": {
+      "name": "baslik_takip",
+      "schema": "",
+      "columns": {
+        "baslik_kimlik": {
+          "name": "baslik_kimlik",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kullanici_kimlik": {
+          "name": "kullanici_kimlik",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "olusturma_tarihi": {
+          "name": "olusturma_tarihi",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "baslik_takip_kullanici": {
+          "name": "baslik_takip_kullanici",
+          "columns": [
+            {
+              "expression": "kullanici_kimlik",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "baslik_takip_baslik_kimlik_baslik_kimlik_fk": {
+          "name": "baslik_takip_baslik_kimlik_baslik_kimlik_fk",
+          "tableFrom": "baslik_takip",
+          "tableTo": "baslik",
+          "columnsFrom": [
+            "baslik_kimlik"
+          ],
+          "columnsTo": [
+            "kimlik"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "baslik_takip_kullanici_kimlik_user_id_fk": {
+          "name": "baslik_takip_kullanici_kimlik_user_id_fk",
+          "tableFrom": "baslik_takip",
+          "tableTo": "user",
+          "columnsFrom": [
+            "kullanici_kimlik"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "baslik_takip_baslik_kimlik_kullanici_kimlik_pk": {
+          "name": "baslik_takip_baslik_kimlik_kullanici_kimlik_pk",
+          "columns": [
+            "baslik_kimlik",
+            "kullanici_kimlik"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.bende": {
+      "name": "bende",
+      "schema": "",
+      "columns": {
+        "gonderi_kimlik": {
+          "name": "gonderi_kimlik",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kullanici_kimlik": {
+          "name": "kullanici_kimlik",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "olusturma_tarihi": {
+          "name": "olusturma_tarihi",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "bende_kullanici": {
+          "name": "bende_kullanici",
+          "columns": [
+            {
+              "expression": "kullanici_kimlik",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "bende_gonderi_kimlik_gonderi_kimlik_fk": {
+          "name": "bende_gonderi_kimlik_gonderi_kimlik_fk",
+          "tableFrom": "bende",
+          "tableTo": "gonderi",
+          "columnsFrom": [
+            "gonderi_kimlik"
+          ],
+          "columnsTo": [
+            "kimlik"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "bende_kullanici_kimlik_user_id_fk": {
+          "name": "bende_kullanici_kimlik_user_id_fk",
+          "tableFrom": "bende",
+          "tableTo": "user",
+          "columnsFrom": [
+            "kullanici_kimlik"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "bende_gonderi_kimlik_kullanici_kimlik_pk": {
+          "name": "bende_gonderi_kimlik_kullanici_kimlik_pk",
+          "columns": [
+            "gonderi_kimlik",
+            "kullanici_kimlik"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.bende_olmadi": {
+      "name": "bende_olmadi",
+      "schema": "",
+      "columns": {
+        "gonderi_kimlik": {
+          "name": "gonderi_kimlik",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kullanici_kimlik": {
+          "name": "kullanici_kimlik",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "olusturma_tarihi": {
+          "name": "olusturma_tarihi",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "bende_olmadi_kullanici": {
+          "name": "bende_olmadi_kullanici",
+          "columns": [
+            {
+              "expression": "kullanici_kimlik",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "bende_olmadi_gonderi_kimlik_gonderi_kimlik_fk": {
+          "name": "bende_olmadi_gonderi_kimlik_gonderi_kimlik_fk",
+          "tableFrom": "bende_olmadi",
+          "tableTo": "gonderi",
+          "columnsFrom": [
+            "gonderi_kimlik"
+          ],
+          "columnsTo": [
+            "kimlik"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "bende_olmadi_kullanici_kimlik_user_id_fk": {
+          "name": "bende_olmadi_kullanici_kimlik_user_id_fk",
+          "tableFrom": "bende_olmadi",
+          "tableTo": "user",
+          "columnsFrom": [
+            "kullanici_kimlik"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "bende_olmadi_gonderi_kimlik_kullanici_kimlik_pk": {
+          "name": "bende_olmadi_gonderi_kimlik_kullanici_kimlik_pk",
+          "columns": [
+            "gonderi_kimlik",
+            "kullanici_kimlik"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.gonderi": {
+      "name": "gonderi",
+      "schema": "",
+      "columns": {
+        "kimlik": {
+          "name": "kimlik",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "baslik_kimlik": {
+          "name": "baslik_kimlik",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ust_gonderi_kimlik": {
+          "name": "ust_gonderi_kimlik",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "yazar_kimlik": {
+          "name": "yazar_kimlik",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "anonim_mi": {
+          "name": "anonim_mi",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "duygu_etiketi": {
+          "name": "duygu_etiketi",
+          "type": "duygu_etiketi",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ek_duygular": {
+          "name": "ek_duygular",
+          "type": "duygu_etiketi[]",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::duygu_etiketi[]"
+        },
+        "tek_cumle": {
+          "name": "tek_cumle",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "govde": {
+          "name": "govde",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "rumuz": {
+          "name": "rumuz",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "kunye_sure": {
+          "name": "kunye_sure",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "kunye_yer": {
+          "name": "kunye_yer",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "kunye_yil": {
+          "name": "kunye_yil",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "bende_sayisi": {
+          "name": "bende_sayisi",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "bende_olmadi_sayisi": {
+          "name": "bende_olmadi_sayisi",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "yanit_sayisi": {
+          "name": "yanit_sayisi",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "olumlu_oy_sayisi": {
+          "name": "olumlu_oy_sayisi",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "olumsuz_oy_sayisi": {
+          "name": "olumsuz_oy_sayisi",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "ilk_yanit_zamani": {
+          "name": "ilk_yanit_zamani",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "geri_alma_bitis": {
+          "name": "geri_alma_bitis",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "gizlenme_tarihi": {
+          "name": "gizlenme_tarihi",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sabitlenme_tarihi": {
+          "name": "sabitlenme_tarihi",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "olusturma_tarihi": {
+          "name": "olusturma_tarihi",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "guncelleme_tarihi": {
+          "name": "guncelleme_tarihi",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "silinme_tarihi": {
+          "name": "silinme_tarihi",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "gonderi_baslik": {
+          "name": "gonderi_baslik",
+          "columns": [
+            {
+              "expression": "baslik_kimlik",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "olusturma_tarihi",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "gonderi_ust": {
+          "name": "gonderi_ust",
+          "columns": [
+            {
+              "expression": "ust_gonderi_kimlik",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "gonderi_yazar": {
+          "name": "gonderi_yazar",
+          "columns": [
+            {
+              "expression": "yazar_kimlik",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "gonderi_yanit_kuyrugu": {
+          "name": "gonderi_yanit_kuyrugu",
+          "columns": [
+            {
+              "expression": "olusturma_tarihi",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "where": "\"gonderi\".\"ust_gonderi_kimlik\" is null and \"gonderi\".\"silinme_tarihi\" is null and \"gonderi\".\"ilk_yanit_zamani\" is null",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "gonderi_baslik_kimlik_baslik_kimlik_fk": {
+          "name": "gonderi_baslik_kimlik_baslik_kimlik_fk",
+          "tableFrom": "gonderi",
+          "tableTo": "baslik",
+          "columnsFrom": [
+            "baslik_kimlik"
+          ],
+          "columnsTo": [
+            "kimlik"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "gonderi_ust_gonderi_kimlik_gonderi_kimlik_fk": {
+          "name": "gonderi_ust_gonderi_kimlik_gonderi_kimlik_fk",
+          "tableFrom": "gonderi",
+          "tableTo": "gonderi",
+          "columnsFrom": [
+            "ust_gonderi_kimlik"
+          ],
+          "columnsTo": [
+            "kimlik"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "gonderi_yazar_kimlik_user_id_fk": {
+          "name": "gonderi_yazar_kimlik_user_id_fk",
+          "tableFrom": "gonderi",
+          "tableTo": "user",
+          "columnsFrom": [
+            "yazar_kimlik"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.iyi_geldi": {
+      "name": "iyi_geldi",
+      "schema": "",
+      "columns": {
+        "yanit_kimlik": {
+          "name": "yanit_kimlik",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "veren_kullanici_kimlik": {
+          "name": "veren_kullanici_kimlik",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "alan_kullanici_kimlik": {
+          "name": "alan_kullanici_kimlik",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "olusturma_tarihi": {
+          "name": "olusturma_tarihi",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "iyi_geldi_alan": {
+          "name": "iyi_geldi_alan",
+          "columns": [
+            {
+              "expression": "alan_kullanici_kimlik",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "iyi_geldi_yanit_kimlik_gonderi_kimlik_fk": {
+          "name": "iyi_geldi_yanit_kimlik_gonderi_kimlik_fk",
+          "tableFrom": "iyi_geldi",
+          "tableTo": "gonderi",
+          "columnsFrom": [
+            "yanit_kimlik"
+          ],
+          "columnsTo": [
+            "kimlik"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "iyi_geldi_veren_kullanici_kimlik_user_id_fk": {
+          "name": "iyi_geldi_veren_kullanici_kimlik_user_id_fk",
+          "tableFrom": "iyi_geldi",
+          "tableTo": "user",
+          "columnsFrom": [
+            "veren_kullanici_kimlik"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "iyi_geldi_alan_kullanici_kimlik_user_id_fk": {
+          "name": "iyi_geldi_alan_kullanici_kimlik_user_id_fk",
+          "tableFrom": "iyi_geldi",
+          "tableTo": "user",
+          "columnsFrom": [
+            "alan_kullanici_kimlik"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "iyi_geldi_yanit_kimlik_veren_kullanici_kimlik_pk": {
+          "name": "iyi_geldi_yanit_kimlik_veren_kullanici_kimlik_pk",
+          "columns": [
+            "yanit_kimlik",
+            "veren_kullanici_kimlik"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.yanit_oyu": {
+      "name": "yanit_oyu",
+      "schema": "",
+      "columns": {
+        "yanit_kimlik": {
+          "name": "yanit_kimlik",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kullanici_kimlik": {
+          "name": "kullanici_kimlik",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "yon": {
+          "name": "yon",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "olusturma_tarihi": {
+          "name": "olusturma_tarihi",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "yanit_oyu_yanit": {
+          "name": "yanit_oyu_yanit",
+          "columns": [
+            {
+              "expression": "yanit_kimlik",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "yanit_oyu_yanit_kimlik_gonderi_kimlik_fk": {
+          "name": "yanit_oyu_yanit_kimlik_gonderi_kimlik_fk",
+          "tableFrom": "yanit_oyu",
+          "tableTo": "gonderi",
+          "columnsFrom": [
+            "yanit_kimlik"
+          ],
+          "columnsTo": [
+            "kimlik"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "yanit_oyu_kullanici_kimlik_user_id_fk": {
+          "name": "yanit_oyu_kullanici_kimlik_user_id_fk",
+          "tableFrom": "yanit_oyu",
+          "tableTo": "user",
+          "columnsFrom": [
+            "kullanici_kimlik"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "yanit_oyu_yanit_kimlik_kullanici_kimlik_pk": {
+          "name": "yanit_oyu_yanit_kimlik_kullanici_kimlik_pk",
+          "columns": [
+            "yanit_kimlik",
+            "kullanici_kimlik"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "yanit_oyu_yon": {
+          "name": "yanit_oyu_yon",
+          "value": "\"yanit_oyu\".\"yon\" in (-1, 1)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.engelleme": {
+      "name": "engelleme",
+      "schema": "",
+      "columns": {
+        "engelleyen_kimlik": {
+          "name": "engelleyen_kimlik",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "engellenen_kimlik": {
+          "name": "engellenen_kimlik",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tur": {
+          "name": "tur",
+          "type": "engelleme_turu",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'engelle'"
+        },
+        "kaynak_anonim_mi": {
+          "name": "kaynak_anonim_mi",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "olusturma_tarihi": {
+          "name": "olusturma_tarihi",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "engelleme_engellenen": {
+          "name": "engelleme_engellenen",
+          "columns": [
+            {
+              "expression": "engellenen_kimlik",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "engelleme_engelleyen_kimlik_user_id_fk": {
+          "name": "engelleme_engelleyen_kimlik_user_id_fk",
+          "tableFrom": "engelleme",
+          "tableTo": "user",
+          "columnsFrom": [
+            "engelleyen_kimlik"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "engelleme_engellenen_kimlik_user_id_fk": {
+          "name": "engelleme_engellenen_kimlik_user_id_fk",
+          "tableFrom": "engelleme",
+          "tableTo": "user",
+          "columnsFrom": [
+            "engellenen_kimlik"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "engelleme_engelleyen_kimlik_engellenen_kimlik_pk": {
+          "name": "engelleme_engelleyen_kimlik_engellenen_kimlik_pk",
+          "columns": [
+            "engelleyen_kimlik",
+            "engellenen_kimlik"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.geri_bildirim": {
+      "name": "geri_bildirim",
+      "schema": "",
+      "columns": {
+        "kimlik": {
+          "name": "kimlik",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "yazar_kimlik": {
+          "name": "yazar_kimlik",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "govde": {
+          "name": "govde",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "okundu_mu": {
+          "name": "okundu_mu",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "olusturma_tarihi": {
+          "name": "olusturma_tarihi",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "geri_bildirim_okunmamis": {
+          "name": "geri_bildirim_okunmamis",
+          "columns": [
+            {
+              "expression": "okundu_mu",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "olusturma_tarihi",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "geri_bildirim_yazar_kimlik_user_id_fk": {
+          "name": "geri_bildirim_yazar_kimlik_user_id_fk",
+          "tableFrom": "geri_bildirim",
+          "tableTo": "user",
+          "columnsFrom": [
+            "yazar_kimlik"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.moderasyon_kaydi": {
+      "name": "moderasyon_kaydi",
+      "schema": "",
+      "columns": {
+        "kimlik": {
+          "name": "kimlik",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "moderator_kimlik": {
+          "name": "moderator_kimlik",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "hedef_tur": {
+          "name": "hedef_tur",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hedef_kimlik": {
+          "name": "hedef_kimlik",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "islem": {
+          "name": "islem",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "gerekce": {
+          "name": "gerekce",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "olusturma_tarihi": {
+          "name": "olusturma_tarihi",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "moderasyon_kaydi_hedef": {
+          "name": "moderasyon_kaydi_hedef",
+          "columns": [
+            {
+              "expression": "hedef_tur",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "hedef_kimlik",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "moderasyon_kaydi_moderator": {
+          "name": "moderasyon_kaydi_moderator",
+          "columns": [
+            {
+              "expression": "moderator_kimlik",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "olusturma_tarihi",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "moderasyon_kaydi_moderator_kimlik_user_id_fk": {
+          "name": "moderasyon_kaydi_moderator_kimlik_user_id_fk",
+          "tableFrom": "moderasyon_kaydi",
+          "tableTo": "user",
+          "columnsFrom": [
+            "moderator_kimlik"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.sikayet": {
+      "name": "sikayet",
+      "schema": "",
+      "columns": {
+        "kimlik": {
+          "name": "kimlik",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "gonderi_kimlik": {
+          "name": "gonderi_kimlik",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sikayet_eden_kimlik": {
+          "name": "sikayet_eden_kimlik",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sebep": {
+          "name": "sebep",
+          "type": "sikayet_sebebi",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "aciklama": {
+          "name": "aciklama",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "durum": {
+          "name": "durum",
+          "type": "sikayet_durumu",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'beklemede'"
+        },
+        "inceleyen_kimlik": {
+          "name": "inceleyen_kimlik",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "inceleme_tarihi": {
+          "name": "inceleme_tarihi",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "olusturma_tarihi": {
+          "name": "olusturma_tarihi",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "sikayet_essiz": {
+          "name": "sikayet_essiz",
+          "columns": [
+            {
+              "expression": "gonderi_kimlik",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "sikayet_eden_kimlik",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "sikayet_gonderi": {
+          "name": "sikayet_gonderi",
+          "columns": [
+            {
+              "expression": "gonderi_kimlik",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "sikayet_durum": {
+          "name": "sikayet_durum",
+          "columns": [
+            {
+              "expression": "durum",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "olusturma_tarihi",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "sikayet_gonderi_kimlik_gonderi_kimlik_fk": {
+          "name": "sikayet_gonderi_kimlik_gonderi_kimlik_fk",
+          "tableFrom": "sikayet",
+          "tableTo": "gonderi",
+          "columnsFrom": [
+            "gonderi_kimlik"
+          ],
+          "columnsTo": [
+            "kimlik"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "sikayet_sikayet_eden_kimlik_user_id_fk": {
+          "name": "sikayet_sikayet_eden_kimlik_user_id_fk",
+          "tableFrom": "sikayet",
+          "tableTo": "user",
+          "columnsFrom": [
+            "sikayet_eden_kimlik"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "sikayet_inceleyen_kimlik_user_id_fk": {
+          "name": "sikayet_inceleyen_kimlik_user_id_fk",
+          "tableFrom": "sikayet",
+          "tableTo": "user",
+          "columnsFrom": [
+            "inceleyen_kimlik"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.bildirim": {
+      "name": "bildirim",
+      "schema": "",
+      "columns": {
+        "kimlik": {
+          "name": "kimlik",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "alan_kullanici_kimlik": {
+          "name": "alan_kullanici_kimlik",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tur": {
+          "name": "tur",
+          "type": "bildirim_turu",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kaynak_gonderi_kimlik": {
+          "name": "kaynak_gonderi_kimlik",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "planlanan_zaman": {
+          "name": "planlanan_zaman",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "teslim_zamani": {
+          "name": "teslim_zamani",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "okundu_mu": {
+          "name": "okundu_mu",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "olusturma_tarihi": {
+          "name": "olusturma_tarihi",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "bildirim_alici_okunmamis": {
+          "name": "bildirim_alici_okunmamis",
+          "columns": [
+            {
+              "expression": "alan_kullanici_kimlik",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "okundu_mu",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "bildirim_alici_tarih": {
+          "name": "bildirim_alici_tarih",
+          "columns": [
+            {
+              "expression": "alan_kullanici_kimlik",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "olusturma_tarihi",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "bildirim_kuyruk": {
+          "name": "bildirim_kuyruk",
+          "columns": [
+            {
+              "expression": "planlanan_zaman",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "teslim_zamani",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "bildirim_alan_kullanici_kimlik_user_id_fk": {
+          "name": "bildirim_alan_kullanici_kimlik_user_id_fk",
+          "tableFrom": "bildirim",
+          "tableTo": "user",
+          "columnsFrom": [
+            "alan_kullanici_kimlik"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "bildirim_kaynak_gonderi_kimlik_gonderi_kimlik_fk": {
+          "name": "bildirim_kaynak_gonderi_kimlik_gonderi_kimlik_fk",
+          "tableFrom": "bildirim",
+          "tableTo": "gonderi",
+          "columnsFrom": [
+            "kaynak_gonderi_kimlik"
+          ],
+          "columnsTo": [
+            "kimlik"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.takip_bildirim_isi": {
+      "name": "takip_bildirim_isi",
+      "schema": "",
+      "columns": {
+        "kimlik": {
+          "name": "kimlik",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "baslik_kimlik": {
+          "name": "baslik_kimlik",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kaynak_gonderi_kimlik": {
+          "name": "kaynak_gonderi_kimlik",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "yazar_kimlik": {
+          "name": "yazar_kimlik",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "geri_alma_bitis": {
+          "name": "geri_alma_bitis",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "imlec": {
+          "name": "imlec",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tamamlandi_mi": {
+          "name": "tamamlandi_mi",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "olusturma_tarihi": {
+          "name": "olusturma_tarihi",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "takip_isi_bekleyen": {
+          "name": "takip_isi_bekleyen",
+          "columns": [
+            {
+              "expression": "tamamlandi_mi",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "olusturma_tarihi",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "takip_bildirim_isi_baslik_kimlik_baslik_kimlik_fk": {
+          "name": "takip_bildirim_isi_baslik_kimlik_baslik_kimlik_fk",
+          "tableFrom": "takip_bildirim_isi",
+          "tableTo": "baslik",
+          "columnsFrom": [
+            "baslik_kimlik"
+          ],
+          "columnsTo": [
+            "kimlik"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "takip_bildirim_isi_kaynak_gonderi_kimlik_gonderi_kimlik_fk": {
+          "name": "takip_bildirim_isi_kaynak_gonderi_kimlik_gonderi_kimlik_fk",
+          "tableFrom": "takip_bildirim_isi",
+          "tableTo": "gonderi",
+          "columnsFrom": [
+            "kaynak_gonderi_kimlik"
+          ],
+          "columnsTo": [
+            "kimlik"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "takip_bildirim_isi_yazar_kimlik_user_id_fk": {
+          "name": "takip_bildirim_isi_yazar_kimlik_user_id_fk",
+          "tableFrom": "takip_bildirim_isi",
+          "tableTo": "user",
+          "columnsFrom": [
+            "yazar_kimlik"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.kisi_takip": {
+      "name": "kisi_takip",
+      "schema": "",
+      "columns": {
+        "takip_eden_kimlik": {
+          "name": "takip_eden_kimlik",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "takip_edilen_kimlik": {
+          "name": "takip_edilen_kimlik",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "olusturma_tarihi": {
+          "name": "olusturma_tarihi",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "kisi_takip_edilen": {
+          "name": "kisi_takip_edilen",
+          "columns": [
+            {
+              "expression": "takip_edilen_kimlik",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "kisi_takip_takip_eden_kimlik_user_id_fk": {
+          "name": "kisi_takip_takip_eden_kimlik_user_id_fk",
+          "tableFrom": "kisi_takip",
+          "tableTo": "user",
+          "columnsFrom": [
+            "takip_eden_kimlik"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "kisi_takip_takip_edilen_kimlik_user_id_fk": {
+          "name": "kisi_takip_takip_edilen_kimlik_user_id_fk",
+          "tableFrom": "kisi_takip",
+          "tableTo": "user",
+          "columnsFrom": [
+            "takip_edilen_kimlik"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "kisi_takip_takip_eden_kimlik_takip_edilen_kimlik_pk": {
+          "name": "kisi_takip_takip_eden_kimlik_takip_edilen_kimlik_pk",
+          "columns": [
+            "takip_eden_kimlik",
+            "takip_edilen_kimlik"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "kisi_takip_kendisi_degil": {
+          "name": "kisi_takip_kendisi_degil",
+          "value": "\"kisi_takip\".\"takip_eden_kimlik\" <> \"kisi_takip\".\"takip_edilen_kimlik\""
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {
+    "public.kademe": {
+      "name": "kademe",
+      "schema": "public",
+      "values": [
+        "fidan",
+        "cinar"
+      ]
+    },
+    "public.konu_turu": {
+      "name": "konu_turu",
+      "schema": "public",
+      "values": [
+        "okul",
+        "kariyer",
+        "para",
+        "aile",
+        "iliskiler",
+        "arkadaslik",
+        "saglik",
+        "sehir",
+        "gelecek"
+      ]
+    },
+    "public.duygu_etiketi": {
+      "name": "duygu_etiketi",
+      "schema": "public",
+      "values": [
+        "yorgun",
+        "ofkeli",
+        "hayal_kirikligi",
+        "utanmis",
+        "yalniz",
+        "kaygili",
+        "pismanlik",
+        "kararsiz",
+        "umutlu",
+        "rahatlamis",
+        "minnettar"
+      ]
+    },
+    "public.engelleme_turu": {
+      "name": "engelleme_turu",
+      "schema": "public",
+      "values": [
+        "engelle",
+        "sessize_al"
+      ]
+    },
+    "public.sikayet_durumu": {
+      "name": "sikayet_durumu",
+      "schema": "public",
+      "values": [
+        "beklemede",
+        "incelendi_kaldi",
+        "incelendi_gizlendi"
+      ]
+    },
+    "public.sikayet_sebebi": {
+      "name": "sikayet_sebebi",
+      "schema": "public",
+      "values": [
+        "spam",
+        "hakaret",
+        "yikici_yanit",
+        "yanlis_bilgi",
+        "diger"
+      ]
+    },
+    "public.bildirim_turu": {
+      "name": "bildirim_turu",
+      "schema": "public",
+      "values": [
+        "bende",
+        "yanit",
+        "iyi_geldi",
+        "haftalik_kanit",
+        "takip_baslik",
+        "yildonumu",
+        "icerik_gizlendi",
+        "yeni_hikaye",
+        "yeni_sikayet"
+      ]
+    }
+  },
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

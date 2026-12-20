@@ -1,0 +1,1 @@
+ALTER TABLE "gonderi" ADD COLUMN "sabitlenme_tarihi" timestamp with time zone;

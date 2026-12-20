@@ -1,0 +1,8 @@
+.next
+node_modules
+pnpm-lock.yaml
+drizzle
+public
+*.md
+# Erişilebilirlik denetimi kopyası (kaynakla aynı kalmalı)
+erisim/denetim/

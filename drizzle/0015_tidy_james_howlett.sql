@@ -1,0 +1,1 @@
+ALTER TABLE "gonderi" ADD COLUMN "ek_duygular" "duygu_etiketi"[] DEFAULT '{}'::duygu_etiketi[] NOT NULL;
