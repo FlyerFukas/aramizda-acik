@@ -1,7 +1,7 @@
 # Aramızda Kalsın
 
 <p align="center">
-  <img src=".github/kapak.png" alt="The app on a phone. The page title reads: this is not a CV" width="100%">
+  <img src=".github/kapak.gif" alt="An anonymous post about a third rejection this month, answered by four people saying ben de, me too" width="100%">
 </p>
 
 <p align="center"><b>An anonymous place to write about what did not work out, and to hear &quot;me too&quot;.</b></p>
