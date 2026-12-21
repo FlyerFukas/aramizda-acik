@@ -1,5 +1,9 @@
 # Aramızda Kalsın
 
+<p align="center">
+  <img src=".github/kapak.gif" alt="Bu ay üçüncü ret cevabını alan birinin anonim paylaşımı ve altına gelen dört ben de" width="100%">
+</p>
+
 [English](README.md)
 
 **Olmayan şeyleri anonim yazabildiğin ve "ben de" cevabını duyduğun bir yer.** Canlı: [aramizdakalsin.app](https://aramizdakalsin.app)
