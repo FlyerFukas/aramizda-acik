@@ -7,7 +7,7 @@
 > *Free for personal, educational, research and nonprofit use. Any business or
 > commercial use requires a separate paid license.*
 
-aramizda-acik deposundaki özgün metni **Furkan Akduman**'a aittir. Depo
+between-us-app deposundaki özgün metni **Furkan Akduman**'a aittir. Depo
 herkese açıktır; bu, yazılımın serbestçe ticarileştirilebileceği anlamına
 gelmez.
 
@@ -28,7 +28,7 @@ gelmez.
 
 ## İletişim
 
-- **GitHub:** [aramizda-acik issues](https://github.com/FlyerFukas/aramizda-acik/issues)
+- **GitHub:** [between-us-app issues](https://github.com/FlyerFukas/between-us-app/issues)
 - **LinkedIn:** [linkedin.com/in/furkanakduman](https://www.linkedin.com/in/furkanakduman/) (gizli konular için doğrudan mesaj)
 
 ## Sorumluluk

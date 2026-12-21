@@ -32,8 +32,8 @@ It is live in Turkish at [aramizdakalsin.app](https://aramizdakalsin.app).
 You need Node 22, pnpm and a Postgres database on [Neon](https://neon.tech).
 
 ```bash
-git clone https://github.com/FlyerFukas/aramizda-acik.git
-cd aramizda-acik
+git clone https://github.com/FlyerFukas/between-us-app.git
+cd between-us-app
 pnpm install
 cp .env.example .env.local     # fill in the database and auth values
 pnpm db:migrate

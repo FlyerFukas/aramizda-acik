@@ -15,8 +15,8 @@
 Node 22, pnpm ve [Neon](https://neon.tech) üzerinde bir Postgres veritabanı gerekiyor.
 
 ```bash
-git clone https://github.com/FlyerFukas/aramizda-acik.git
-cd aramizda-acik
+git clone https://github.com/FlyerFukas/between-us-app.git
+cd between-us-app
 pnpm install
 cp .env.example .env.local     # veritabanı ve oturum değerlerini doldur
 pnpm db:migrate
